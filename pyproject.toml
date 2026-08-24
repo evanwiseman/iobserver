@@ -1,0 +1,32 @@
+[project]
+name = "iobserver"
+version = "0.1.0"
+description = "FastAPI server that bridges Obsidian iCal to Apple Calendar."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.141.1",
+    "uvicorn[standard]>=0.52.4",
+]
+
+[project.optional-dependencies]
+dev = ["basedpyright>=1.39.10", "ruff>=0.16.4"]
+
+[tool.ruff]
+line-length = 79
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "SIM", # flake8-simplify
+]
+
+[tool.basedpyright]
+include = ["iobserver"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"

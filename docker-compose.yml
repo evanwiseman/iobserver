@@ -1,0 +1,18 @@
+services:
+  ical-server:
+    build: .
+    container_name: iObserver
+    env_file:
+      - .env
+    # Published to loopback (Mac itself) and this Mac's Tailscale
+    # interface only — reachable from other tailnet devices (e.g. your
+    # phone), never from the open LAN or public internet.
+    ports:
+      - "127.0.0.1:${PORT:-8791}:8791"
+      - "${TAILSCALE_IP}:${PORT:-8791}:8791"
+    volumes:
+      - ${STUDY_FEED_DIR}:/data/study:ro
+      # Add one bind mount per FEEDS entry — uncomment / add alongside a
+      # matching *_FEED_DIR and FEEDS update in .env.
+      # - ${DEV_FEED_DIR}:/data/dev:ro
+    restart: unless-stopped
